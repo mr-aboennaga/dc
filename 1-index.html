@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل الكومنت كنترول | مستر أبو النجا</title>
+<meta name="description" content="دليل الكومنت كنترول: مكتبة اختصارات إكسل، حاسبة تأخير الوثائق، ومولّد أسماء الوثائق. إعداد مستر أبو النجا - Excel and Information Manager.">
+<meta name="theme-color" content="#0b1725">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-0:#0b1725;
+  --navy-1:#0f2035;
+  --navy-2:#142a43;
+  --navy-3:#1b3550;
+  --ink:#eef2f7;
+  --ink-2:#aeb9c7;
+  --ink-3:#7f8d9f;
+  --gold:#c9a227;
+  --gold-2:#e3c463;
+  --gold-dim:rgba(201,162,39,.28);
+  --line:rgba(255,255,255,.09);
+  --paper:#f5f6f8;
+  --paper-ink:#132132;
+  --ok:#3f9d7a;
+  --late:#d9542f;
+  --radius:8px;
+  --maxw:720px;
+  --nav-h:64px;
+  --font:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  background:
+    linear-gradient(rgba(11,23,37,.94),rgba(11,23,37,.98)),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 56px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 56px),
+    var(--navy-0);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+.skip{position:absolute;right:-9999px}
+.skip:focus{right:8px;top:8px;background:var(--gold);color:#08111c;padding:8px 12px;z-index:50}
+a{color:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,23,37,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:14px;height:14px;background:var(--gold);display:block;flex:0 0 auto;transform:rotate(45deg)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text strong{font-size:15px;letter-spacing:.02em}
+.brand-text small{font-size:11px;color:var(--gold-2);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.version{font-size:11px;color:var(--ink-3);border:1px solid var(--line);padding:3px 8px;white-space:nowrap}
+
+/* ---------- layout ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:18px 18px calc(var(--nav-h) + 42px);outline:none}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 10px}
+.section-head h2{font-size:17px;margin:0;font-weight:600}
+.section-head span{font-size:12px;color:var(--ink-3)}
+h1{font-size:24px;line-height:1.35;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.hair{height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent);border:0;margin:22px 0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border:1px solid var(--gold-dim);background:linear-gradient(160deg,#142a43,#0d1c2e 70%);padding:22px 20px 30px}
+.hero::before,.hero::after{content:"";position:absolute;width:16px;height:16px;border:1px solid var(--gold);opacity:.65}
+.hero::before{top:8px;right:8px;border-left:0;border-bottom:0}
+.hero::after{bottom:8px;left:8px;border-right:0;border-top:0}
+.hero .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--gold-2);text-transform:uppercase;margin:0 0 10px}
+.hero h1{font-size:26px}
+.hero .tag{color:var(--gold-2);font-weight:600}
+.hero p{color:var(--ink-2);font-size:15px;max-width:46ch}
+.hero-svg{position:absolute;left:-10px;bottom:-16px;width:150px;opacity:.12;pointer-events:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--gold);background:var(--gold);color:#0a1522;cursor:pointer;border-radius:4px}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--gold-2);border-color:var(--gold-dim)}
+.btn.small{min-height:38px;padding:0 14px;font-size:14px}
+.btn.wide{width:100%}
+
+/* ---------- cards ---------- */
+.cards{display:grid;gap:12px}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;position:relative;text-decoration:none;border:1px solid var(--line);background:var(--navy-1);padding:16px 16px 18px;border-radius:var(--radius)}
+.card:hover{border-color:var(--gold-dim)}
+.card h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.card p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.6}
+.card .kicker{display:inline-block;font-size:11px;letter-spacing:.08em;color:var(--gold-2);margin-bottom:8px;text-transform:uppercase}
+.card.light{background:var(--paper);color:var(--paper-ink);border-color:#dfe3e9}
+.card.light p{color:#4a5867}
+.card.light .kicker{color:#8a6d12}
+
+/* ---------- shortcuts ---------- */
+.searchbar{position:relative;margin:0 0 14px}
+.searchbar input{width:100%;min-height:46px;padding:0 14px;font-family:inherit;font-size:15px;background:var(--navy-1);border:1px solid var(--line);color:var(--ink);border-radius:6px}
+.searchbar input::placeholder{color:var(--ink-3)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;margin:0;list-style:none;-webkit-overflow-scrolling:touch}
+.chips li{flex:0 0 auto}
+.chip{min-height:36px;padding:0 14px;font-family:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:4px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-2);background:rgba(201,162,39,.08)}
+.sc{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.sc:last-child{border-bottom:0}
+.sc .keys{flex:0 0 auto;display:flex;gap:4px;flex-direction:row-reverse;align-items:center;padding-top:2px}
+kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1;padding:7px 8px;background:#08111c;border:1px solid rgba(201,162,39,.45);border-bottom-width:2px;border-radius:4px;color:var(--gold-2);direction:ltr;white-space:nowrap}
+.sc .body{min-width:0}
+.sc .body b{display:block;font-size:15px;font-weight:600;line-height:1.45}
+.sc .body span{display:block;color:var(--ink-2);font-size:13.5px;line-height:1.6}
+.empty{padding:26px 0;color:var(--ink-3);text-align:center}
+
+/* ---------- forms / tools ---------- */
+.tool{border:1px solid var(--line);background:var(--navy-1);padding:18px 16px 20px;border-radius:var(--radius);margin-bottom:16px}
+.tool h3{margin:0 0 4px;font-size:17px}
+.tool .hint{color:var(--ink-2);font-size:13.5px;margin:0 0 14px}
+.field{margin:0 0 12px}
+.field label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.field input,.field select{width:100%;min-height:44px;padding:0 12px;font-family:inherit;font-size:15px;background:#0a1626;border:1px solid var(--line);color:var(--ink);border-radius:5px;color-scheme:dark}
+.field input:focus,.field select:focus{outline:2px solid var(--gold-dim);outline-offset:1px;border-color:var(--gold)}
+.grid2{display:grid;gap:12px}
+@media (min-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+.out{margin-top:14px;border:1px dashed var(--gold-dim);padding:14px;background:rgba(201,162,39,.05);border-radius:6px}
+.out .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.out .row:last-child{border-bottom:0}
+.out .row b{font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:3px;font-weight:600}
+.badge.late{background:rgba(217,84,47,.15);color:#f08a6b;border:1px solid rgba(217,84,47,.5)}
+.badge.ok{background:rgba(63,157,122,.15);color:#6cc4a2;border:1px solid rgba(63,157,122,.5)}
+.nameout{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:13.5px;word-break:break-all;background:#08111c;border:1px solid var(--gold-dim);padding:12px;border-radius:5px;color:var(--gold-2);min-height:44px;display:flex;align-items:center}
+.tool-note{font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
+
+/* ---------- channels ---------- */
+.ch{display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--line);background:var(--navy-1);padding:14px;border-radius:var(--radius);margin-bottom:10px}
+.ch:hover{border-color:var(--gold-dim)}
+.ch .ico{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--gold-dim);border-radius:6px;color:var(--gold-2)}
+.ch .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ch .txt{min-width:0}
+.ch .txt b{display:block;font-size:15px}
+.ch .txt span{display:block;color:var(--ink-2);font-size:13px;direction:ltr;text-align:right}
+.ch .arrow{color:var(--gold);margin-inline-start:auto;font-size:16px}
+
+/* ---------- about ---------- */
+.about-card{background:var(--paper);color:var(--paper-ink);padding:22px 20px;border-radius:var(--radius)}
+.about-card h2{font-size:19px;margin:0 0 10px}
+.about-card p{color:#3d4b5a;font-size:15px}
+.about-card ul{margin:0;padding-inline-start:20px;color:#3d4b5a;font-size:15px}
+.about-card li{margin-bottom:6px}
+.facts{display:grid;gap:8px;margin:16px 0 0}
+.facts div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #dfe3e9;padding-top:8px;font-size:14px}
+.facts span{color:#5a6a7a}
+
+/* ---------- bottom nav ---------- */
+.tabbar{position:fixed;bottom:0;right:0;left:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(8,17,28,.97);border-top:1px solid var(--gold-dim);padding-bottom:env(safe-area-inset-bottom)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--nav-h);text-decoration:none;color:var(--ink-3);font-size:11px;position:relative}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--gold-2)}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:0;right:26%;left:26%;height:2px;background:var(--gold)}
+.footnote{color:var(--ink-3);font-size:12.5px;margin-top:26px;line-height:1.7}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#view">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>دليل الكومنت كنترول</strong>
+        <small>مستر أبو النجا · Excel &amp; Information Manager</small>
+      </span>
+    </div>
+    <span class="version">نسخة أولى</span>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="tabbar" aria-label="التنقل الرئيسي">
+  <a href="#home" data-route="home" class="tab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a href="#shortcuts" data-route="shortcuts" class="tab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="1.5"/><path d="M7 11h1M11 11h1M15 11h1M7 14h9"/></svg>
+    <span>الاختصارات</span>
+  </a>
+  <a href="#tools" data-route="tools" class="tab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6l-8.5 8.5a2.1 2.1 0 0 1-3-3z"/><path d="M5 19l3-3"/></svg>
+    <span>الأدوات</span>
+  </a>
+  <a href="#channels" data-route="channels" class="tab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11 7.3"/><path d="M14 10a4 4 0 0 0-5.7 0L6 12.3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg>
+    <span>القنوات</span>
+  </a>
+  <a href="#about" data-route="about" class="tab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+    <span>عني</span>
+  </a>
+</nav>
+
+<script>
+/* بيانات مكتبة الاختصارات — إكسل (ويندوز) */
+window.SHORTCUTS = [
+  { c:"تنقل", k:["Ctrl","↓"], t:"القفز لآخر خلية فيها بيانات", d:"تنزل لآخر صف في اللوج بضغطة بدل ما تعمل سكرول." },
+  { c:"تنقل", k:["Ctrl","Home"], t:"أول خلية في الشيت", d:"ترجع لأول السجل فوراً." },
+  { c:"تنقل", k:["Ctrl","End"], t:"آخر خلية مستخدمة", d:"تعرف على طول آخر سطر مسجل في اللوج." },
+  { c:"تنقل", k:["Ctrl","PageDown"], t:"الشيت اللي بعده", d:"تتنقل بين شيتات المشاريع أو الشهور." },
+  { c:"تنقل", k:["Ctrl","PageUp"], t:"الشيت اللي قبله", d:"ترجع للشيت السابق بدون ما تلمس الماوس." },
+  { c:"تنقل", k:["Alt","↓"], t:"فتح قائمة الاختيارات في الخلية", d:"تختار الحالة من القائمة المنسدلة (Pending / Approved) بالكيبورد." },
+  { c:"تنقل", k:["F5"], t:"الانتقال لخلية أو نطاق", d:"تروح لرقم سابميتال معيّن أو لنطاق محدد فوراً." },
+  { c:"تنقل", k:["Ctrl","F"], t:"بحث", d:"تدور على رقم وثيقة أو اسم شركة في اللوج كله." },
+  { c:"تنقل", k:["Ctrl","H"], t:"بحث واستبدال", d:"توحّد اسم شركة أو تخصص مكتوب بأشكال مختلفة." },
+  { c:"تحديد", k:["Alt",";"], t:"تحديد الخلايا الظاهرة بس", d:"بعد الفلتر تنسخ النتائج من غير الصفوف المخفية." },
+  { c:"تحديد", k:["Ctrl","Space"], t:"تحديد العمود كله", d:"تنسّق أو تخفي عمود كامل بضغطة." },
+  { c:"تحديد", k:["Shift","Space"], t:"تحديد الصف كله", d:"تنسخ صف سابميتال كامل بكل أعمدته." },
+  { c:"تحديد", k:["Ctrl","Shift","↓"], t:"تحديد لآخر البيانات في الاتجاه", d:"تحدد عمود التواريخ أو أرقام الوثائق كله." },
+  { c:"تحديد", k:["Ctrl","Shift","End"], t:"تحديد من الخلية لآخر الشيت", d:"تحدد باقي اللوج كله للنسخ أو التنسيق." },
+  { c:"تحديد", k:["Ctrl","Shift","Home"], t:"تحديد من الخلية لأول الشيت", d:"ترجع وتحدد الجزء اللي فوق في نفس الوقت." },
+  { c:"تحديد", k:["Ctrl","A"], t:"تحديد المنطقة الحالية", d:"تحدد الجدول كله مرة واحدة (اضغطها مرتين لتحديد الشيت كله)." },
+  { c:"تحديد", k:["Shift","F8"], t:"إضافة نطاق غير متجاور", d:"تحدد أعمدة متفرقة مع بعض وتنسّقها مرة واحدة." },
+  { c:"تنسيق", k:["Ctrl","1"], t:"نافذة تنسيق الخلايا", d:"تظبط تنسيق التاريخ أو النص مرة واحدة للعمود كله." },
+  { c:"تنسيق", k:["Ctrl","Shift","3"], t:"تنسيق التاريخ", d:"أهم اختصار في اللوج: يوحّد تواريخ الاستلام والرد." },
+  { c:"تنسيق", k:["Ctrl","Shift","2"], t:"تنسيق الوقت", d:"توحّد توقيت الاستلام أو الاجتماعات." },
+  { c:"تنسيق", k:["Ctrl","Shift","1"], t:"تنسيق رقم بفاصلين عشريين", d:"يظبط أرقام التقارير والنسب." },
+  { c:"تنسيق", k:["Ctrl","Shift","4"], t:"تنسيق عملة", d:"للأرقام المالية في تقارير المستخلصات." },
+  { c:"تنسيق", k:["Ctrl","Shift","5"], t:"تنسيق نسبة مئوية", d:"تحسب نسبة الوثائق المتأخرة وتظهرها كنسبة." },
+  { c:"تنسيق", k:["Alt","Enter"], t:"سطر جديد داخل الخلية", d:"تكتب ملاحظة على أكتر من سطر جوه خلية الملاحظات." },
+  { c:"تنسيق", k:["Ctrl","B"], t:"تخين النص", d:"تميّز عناوين الأعمدة والصفوف المهمة." },
+  { c:"تنسيق", k:["Ctrl","Shift","&"], t:"إطار حول التحديد", d:"تحدد حدود جدول التقرير قبل الطباعة." },
+  { c:"تنسيق", k:["Ctrl","9"], t:"إخفاء الصفوف المحددة", d:"تخفي الصفوف المساعدة اللي حسبت بيها." },
+  { c:"تنسيق", k:["Ctrl","0"], t:"إخفاء الأعمدة المحددة", d:"تخفي أعمدة الحسابات المساعدة قبل ما تبعت الملف." },
+  { c:"تنسيق", k:["Alt","H","O","I"], t:"ضبط عرض العمود تلقائياً", d:"كل عمود على قد محتواه، والتقرير يطلع مرتب." },
+  { c:"بيانات", k:["Ctrl","T"], t:"تحويل النطاق لجدول", d:"تحوّل اللوج لجدول بيتوسّع معاه الفلاتر والمعادلات لوحده." },
+  { c:"بيانات", k:["Ctrl","Shift","L"], t:"تشغيل أو إيقاف الفلتر", d:"تفلتر الوثائق المتأخرة بس." },
+  { c:"بيانات", k:["Ctrl","D"], t:"تعبئة لأسفل", d:"تنزّل نفس المعادلة على كل الصفوف المحددة." },
+  { c:"بيانات", k:["Ctrl","R"], t:"تعبئة لليمين", d:"تكرر نفس القيمة على الأعمدة اللي على الشمال." },
+  { c:"بيانات", k:["Ctrl","Enter"], t:"تعبئة التحديد كله بنفس القيمة", d:"تكتب نفس الحالة في كل الصفوف المحددة مرة واحدة." },
+  { c:"بيانات", k:["Ctrl","'"], t:"نسخ المعادلة من الخلية اللي فوق", d:"تنزّل معادلة التأخير على طول العمود." },
+  { c:"بيانات", k:["Ctrl",";"], t:"إدخال تاريخ اليوم", d:"تسجل تاريخ استلام الوثيقة النهاردة بضغطة." },
+  { c:"بيانات", k:["Ctrl","Shift",";"], t:"إدخال الوقت الحالي", d:"تسجل وقت وصول البريد أو الاجتماع." },
+  { c:"بيانات", k:["Ctrl","Alt","V"], t:"لصق خاص", d:"تلصق القيم بس من غير معادلات لما تبعت تقرير لحد." },
+  { c:"بيانات", k:["F4"], t:"تثبيت المرجع أو تكرار آخر خطوة", d:"تثبت خانة المدة المتفق عليها قبل ما تسحب المعادلة." },
+  { c:"بيانات", k:["Ctrl","E"], t:"التعبئة السريعة", d:"تستخرج كود الشركة من اسم الملف أو تفصل الرقم عن الوصف." },
+  { c:"بيانات", k:["Ctrl","`"], t:"إظهار المعادلات بدل النتائج", d:"تراجع معادلة التأخير قبل ما تبعت اللوج." },
+  { c:"بيانات", k:["F9"], t:"إعادة الحساب", d:"تحدّث أرقام التقرير بعد أي تعديل." },
+  { c:"ملفات", k:["Ctrl","S"], t:"حفظ", d:"احفظ نسخة قبل أي تعديل جماعي." },
+  { c:"ملفات", k:["Ctrl","Z"], t:"تراجع", d:"ترجع خطوة لورا لو التعديل طلع غلط." },
+  { c:"ملفات", k:["Ctrl","K"], t:"إدراج ارتباط", d:"تحط لينك ملف الوثيقة على السيرفر جنب رقمها في اللوج." },
+  { c:"ملفات", k:["Shift","F10"], t:"قائمة الكليك يمين", d:"تفتح قائمة الخلية بالكيبورد من غير ماوس." },
+  { c:"ملفات", k:["Alt","="], t:"الجمع التلقائي", d:"تجمع عدد الوثائق المستلمة في الشهر بضغطة." }
+];
+
+</script>
+<script>
+(function () {
+  var view = document.getElementById('view');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var shortcutQuery = '';
+  var shortcutCat = 'الكل';
+  var lastRoute = '';
+
+  var CHANNELS = [
+    { name: 'إنستجرام', handle: '@mr_aboennaga', note: 'ريلز إكسل واختصارات كل يوم', href: 'https://www.instagram.com/mr_aboennaga/', icon: 'instagram' },
+    { name: 'ثريدز', handle: '@mr_aboennaga', note: 'نفس المحتوى على ثريدز', href: 'https://www.threads.net/@mr_aboennaga', icon: 'threads' },
+    { name: 'يوتيوب', handle: '@Mr.Abouelnaga', note: 'القناة الرئيسية: إكسل وإدارة المعلومات', href: 'https://www.youtube.com/@Mr.Abouelnaga', icon: 'youtube' },
+    { name: 'يوتيوب', handle: '@Mr.AbouelnagaQuran', note: 'القناة التانية', href: 'https://www.youtube.com/@Mr.AbouelnagaQuran', icon: 'youtube' },
+    { name: 'واتساب', handle: '01025606668', note: 'كلمني على واتساب الأعمال', href: 'https://wa.me/201025606668', icon: 'whatsapp' }
+  ];
+
+  var ICONS = {
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6"/><path d="M17 7h.01"/>',
+    threads: '<path d="M15.5 12.2c-.4-2.6-2-4-4-4-2.2 0-3.6 1.6-3.6 3.8 0 2.3 1.5 3.8 3.8 3.8 1.6 0 2.8-.7 3.4-2"/><path d="M4 12a8 8 0 1 0 3.2-6.4"/><path d="M16.8 6.4c-1.2-1.5-2.9-2.2-4.8-2.2"/>',
+    youtube: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M11 9.5l4 2.5-4 2.5z"/>',
+    whatsapp: '<path d="M4 20l1.3-3.6A7.5 7.5 0 1 1 8 19.2z"/><path d="M9 10c0 3 2 5 5 5"/>'
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function keysHtml(keys) {
+    return keys.map(function (k) { return '<kbd>' + esc(k) + '</kbd>'; }).join('');
+  }
+
+  function hero() {
+    return '' +
+      '<section class="hero">' +
+        '<p class="eyebrow">Document Control · Excel</p>' +
+        '<h1>المعلومة في جيبك.<br><span class="tag">أدوات مراقب الوثائق.</span></h1>' +
+        '<p>اختصارات إكسل حقيقية من شغل اللوج اليومي، وحاسبتين صغيرتين توفر عليك وقت: تأخير الوثائق وأسماء الملفات.</p>' +
+        '<div class="hero-actions">' +
+          '<a class="btn" href="#shortcuts">افتح الاختصارات</a>' +
+          '<a class="btn ghost" href="#tools">جرّب الأدوات</a>' +
+        '</div>' +
+        craneSvg() +
+      '</section>';
+  }
+
+  function craneSvg() {
+    return '<svg class="hero-svg" viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="#c9a227" stroke-width="2">' +
+      '<path d="M30 150V40h8v110M26 150h16"/>' +
+      '<path d="M34 44h120l-16 18H34z"/>' +
+      '<path d="M34 30v14M34 30l60 14M154 44l-10 40M144 84h10v8h-10z"/>' +
+      '<path d="M70 150v-40h30v40M70 122h30M78 110v-8h14v8"/>' +
+      '<path d="M120 150v-70h34v70M120 96h34M120 118h34M137 80v-10"/>' +
+      '</svg>';
+  }
+
+  function card(route, kicker, title, text, cls) {
+    return '<a class="card ' + (cls || '') + '" href="#' + route + '">' +
+      '<span class="kicker">' + kicker + '</span>' +
+      '<h3>' + title + '</h3>' +
+      '<p>' + text + '</p></a>';
+  }
+
+  function homeView() {
+    var n = window.SHORTCUTS.length;
+    return hero() +
+      '<div class="section-head"><h2>ابدأ من هنا</h2><span>' + n + ' اختصار · أداتان</span></div>' +
+      '<div class="cards">' +
+        card('shortcuts', 'مكتبة', 'اختصارات إكسل للوج', n + ' اختصار جاهز، كل واحد بشرح سطر واحد لشغل الوثائق.', '') +
+        card('tools', 'أداة', 'حاسبة تأخير الوثائق', 'تاريخ الاستلام وتاريخ الرد والمدة المتفق عليها، والناتج أيام التأخير.', '') +
+        card('tools', 'أداة', 'مولّد أسماء الوثائق', 'اسم موحّد للوثيقة من الشركة والعقد والتخصص والرقم.', '') +
+        card('channels', 'تواصل', 'قنواتي', 'إنستجرام وثريدز ويوتيوب وواتساب في مكان واحد.', 'light') +
+      '</div>' +
+      '<p class="footnote">دليل الكومنت كنترول — إعداد مستر أبو النجا. نسخة أولى بتكبر على مراحل، ومفيش هنا أي بيانات مشاريع أو عملاء، وكل الحسابات بتتم على تليفونك.</p>';
+  }
+
+  function shortcutsView() {
+    var all = window.SHORTCUTS;
+    var cats = ['الكل'];
+    all.forEach(function (s) { if (cats.indexOf(s.c) === -1) cats.push(s.c); });
+    var chips = cats.map(function (c) {
+      return '<li><button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === shortcutCat) + '">' + esc(c) + '</button></li>';
+    }).join('');
+    return '<h1>مكتبة الاختصارات</h1>' +
+      '<p class="muted small">' + all.length + ' اختصار على ويندوز، وكل واحد مكتوب جنبه استخدامه في شغل مراقبة الوثائق.</p>' +
+      '<div class="searchbar"><input id="sc-search" type="search" placeholder="دور على اختصار أو وظيفة…" value="' + esc(shortcutQuery) + '" aria-label="بحث في الاختصارات"></div>' +
+      '<ul class="chips" role="list">' + chips + '</ul>' +
+      '<div id="sc-list"></div>';
+  }
+
+  function renderShortcutsList() {
+    var box = document.getElementById('sc-list');
+    if (!box) return;
+    var q = shortcutQuery.trim().toLowerCase();
+    var rows = window.SHORTCUTS.filter(function (s) {
+      var okCat = shortcutCat === 'الكل' || s.c === shortcutCat;
+      var okQ = !q || (s.t + ' ' + s.d + ' ' + s.k.join(' ')).toLowerCase().indexOf(q) !== -1;
+      return okCat && okQ;
+    });
+    if (!rows.length) {
+      box.innerHTML = '<p class="empty">مفيش اختصار بالاسم ده. جرّب كلمة تانية.</p>';
+      return;
+    }
+    box.innerHTML = rows.map(function (s) {
+      return '<div class="sc"><div class="keys">' + keysHtml(s.k) + '</div>' +
+        '<div class="body"><b>' + esc(s.t) + '</b><span>' + esc(s.d) + '</span></div></div>';
+    }).join('');
+  }
+
+  function toolsView() {
+    return '<h1>الأدوات</h1>' +
+      '<p class="muted small">حاسبتان صغيرتان تشتغل على تليفونك، ومفيش أي بيانات بتتسجل أو بتتبعت.</p>' +
+      delayTool() +
+      namingTool();
+  }
+
+  function delayTool() {
+    return '<section class="tool">' +
+      '<h3>حاسبة تأخير الوثائق</h3>' +
+      '<p class="hint">أيام التأخير = المدة بين الاستلام والرد ناقص المدة المتفق عليها للرد.</p>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="d-rec">تاريخ الاستلام</label><input id="d-rec" type="date"></div>' +
+        '<div class="field"><label for="d-rep">تاريخ الرد</label><input id="d-rep" type="date"></div>' +
+      '</div>' +
+      '<div class="field"><label for="d-allow">المدة المتفق عليها للرد (أيام)</label><input id="d-allow" type="number" min="0" step="1" value="7" inputmode="numeric"></div>' +
+      '<button type="button" class="btn wide" id="d-calc">احسب</button>' +
+      '<div class="out" id="d-out" hidden></div>' +
+      '<p class="tool-note">أيام العمل هنا بتستثني الجمعة والسبت (أجازة الأسبوع في مصر).</p>' +
+      '</section>';
+  }
+
+  function namingTool() {
+    return '<section class="tool">' +
+      '<h3>مولّد أسماء الوثائق</h3>' +
+      '<p class="hint">يكوّن اسم موحّد للوثيقة: المشروع - الشركة - العقد - التخصص - النوع - الرقم.</p>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="n-prj">كود المشروع (اختياري)</label><input id="n-prj" type="text" placeholder="PRJ" maxlength="12"></div>' +
+        '<div class="field"><label for="n-com">كود الشركة</label><input id="n-com" type="text" placeholder="ABC" maxlength="12"></div>' +
+        '<div class="field"><label for="n-con">كود العقد</label><input id="n-con" type="text" placeholder="C01" maxlength="12"></div>' +
+        '<div class="field"><label for="n-num">رقم الوثيقة</label><input id="n-num" type="text" placeholder="0001" maxlength="12" inputmode="numeric"></div>' +
+        '<div class="field"><label for="n-dis">التخصص</label><select id="n-dis">' +
+          '<option value="ARCH">معماري — ARCH</option>' +
+          '<option value="CIVIL">مدني — CIVIL</option>' +
+          '<option value="STRUCT">إنشائي — STRUCT</option>' +
+          '<option value="MECH">ميكانيكا — MECH</option>' +
+          '<option value="ELEC">كهرباء — ELEC</option>' +
+          '<option value="FF">إطفاء — FF</option>' +
+          '<option value="DOC">مستندات — DOC</option>' +
+        '</select></div>' +
+        '<div class="field"><label for="n-type">نوع الوثيقة</label><select id="n-type">' +
+          '<option value="SHD">Shop Drawing — SHD</option>' +
+          '<option value="MAT">Material Submittal — MAT</option>' +
+          '<option value="RFI">استفسار — RFI</option>' +
+          '<option value="MAR">مادة معتمدة — MAR</option>' +
+          '<option value="LTR">خطاب — LTR</option>' +
+          '<option value="RPT">تقرير — RPT</option>' +
+        '</select></div>' +
+      '</div>' +
+      '<div class="out"><div class="nameout" id="n-out">—</div>' +
+        '<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn small ghost" id="n-copy">انسخ الاسم</button><span class="small muted" id="n-msg"></span></div>' +
+      '</div>' +
+      '<p class="tool-note">ده مجرد اقتراح للشكل. لو عندك كود مشروع أو نظام ترقيم مختلف، اكتبه في الخانات وهو بيمشي عليه.</p>' +
+      '</section>';
+  }
+
+  function channelsView() {
+    var rows = CHANNELS.map(function (c) {
+      return '<a class="ch" href="' + c.href + '" target="_blank" rel="noopener">' +
+        '<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[c.icon] || '') + '</svg></span>' +
+        '<span class="txt"><b>' + esc(c.name) + '</b><span>' + esc(c.handle) + '</span><span style="direction:rtl;text-align:right">' + esc(c.note) + '</span></span>' +
+        '<span class="arrow" aria-hidden="true">↗</span></a>';
+    }).join('');
+    return '<h1>القنوات</h1>' +
+      '<p class="muted small">كل حاجة جديدة بنزلها بتلاقيها على القنوات دي.</p>' +
+      rows +
+      '<p class="footnote">اللينكات بتفتح على تطبيق أو موقع القناة في تاب جديد.</p>';
+  }
+
+  function aboutView() {
+    return '<h1>عني</h1>' +
+      '<div class="about-card">' +
+        '<h2>مستر أبو النجا — صاحب الدليل</h2>' +
+        '<p>أنا محمود أبو النجا، وبعمل دليل الكومنت كنترول. شغلي مراقبة الوثائق وإدارة المعلومات في مشاريع الإنشاءات: لوج السابميتالز، متابعة الردود، والتقارير اللي بتوضح مين متأخر وإمتى.</p>' +
+        '<p>بحب إكسل لأنه أسرع أداة في الشغل ده لو اتعمل صح: جدول منظم، معادلات بسيطة، واختصارات كيبورد بتوفر دقايق كل يوم بتتجمع لساعات في الشهر.</p>' +
+        '<p>الموقع ده عملته علشان أجمع في مكان واحد اللي بشرحه كل يوم: اختصارات جاهزة، وأدوات صغيرة بتعمل الحساب بدالك، ومن غير أي بيانات مشاريع.</p>' +
+        '<ul>' +
+          '<li>مراقب وثائق وإدارة معلومات في مشاريع إنشاءات.</li>' +
+          '<li>إكسل: تقارير، معادلات، وتنظيم بيانات الوثائق.</li>' +
+          '<li>محتوى يومي على إنستجرام ويوتيوب عن الاختصارات وإدارة الوثائق.</li>' +
+        '</ul>' +
+        '<div class="facts">' +
+          '<div><span>التخصص</span><b>Document Control</b></div>' +
+          '<div><span>الأداة الأساسية</span><b>Excel</b></div>' +
+          '<div><span>المحتوى</span><b>ريلز وفيديوهات قصيرة</b></div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="footnote">لو حابب تسأل عن حاجة أو عندك ملاحظة على الموقع، كلمني على واتساب من صفحة القنوات.</p>';
+  }
+
+  function render(route) {
+    lastRoute = route;
+    if (route === 'shortcuts') { view.innerHTML = shortcutsView(); renderShortcutsList(); bindShortcuts(); }
+    else if (route === 'tools') { view.innerHTML = toolsView(); bindTools(); }
+    else if (route === 'channels') { view.innerHTML = channelsView(); }
+    else if (route === 'about') { view.innerHTML = aboutView(); }
+    else { view.innerHTML = homeView(); }
+    tabs.forEach(function (t) {
+      if (t.getAttribute('data-route') === route) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function bindShortcuts() {
+    var input = document.getElementById('sc-search');
+    if (input) {
+      input.addEventListener('input', function () { shortcutQuery = input.value; renderShortcutsList(); });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (btn) {
+      btn.addEventListener('click', function () {
+        shortcutCat = btn.getAttribute('data-cat');
+        Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        renderShortcutsList();
+      });
+    });
+  }
+
+  function parseDate(v) {
+    if (!v) return null;
+    var parts = v.split('-');
+    if (parts.length !== 3) return null;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function workdays(a, b) {
+    var n = 0;
+    var d = new Date(a.getTime());
+    while (d < b) {
+      d.setDate(d.getDate() + 1);
+      var wd = d.getDay();
+      if (wd !== 5 && wd !== 6) n++;
+    }
+    return n;
+  }
+
+  function bindTools() {
+    var calc = document.getElementById('d-calc');
+    if (calc) {
+      calc.addEventListener('click', function () {
+        var a = parseDate(document.getElementById('d-rec').value);
+        var b = parseDate(document.getElementById('d-rep').value);
+        var allow = Number(document.getElementById('d-allow').value || 0);
+        var out = document.getElementById('d-out');
+        if (!a || !b) {
+          out.hidden = false;
+          out.innerHTML = '<div class="row"><span>اكتب تاريخ الاستلام وتاريخ الرد الأول.</span></div>';
+          return;
+        }
+        var cal = Math.round((b - a) / 86400000);
+        if (cal < 0) {
+          out.hidden = false;
+          out.innerHTML = '<div class="row"><span>تاريخ الرد قبل تاريخ الاستلام. راجع التواريخ.</span></div>';
+          return;
+        }
+        var wd = workdays(a, b);
+        var delay = cal - allow;
+        var status = delay > 0
+          ? '<span class="badge late">متأخر ' + delay + ' يوم</span>'
+          : '<span class="badge ok">في الوقت</span>';
+        out.hidden = false;
+        out.innerHTML =
+          '<div class="row"><span>المدة بين الاستلام والرد</span><b>' + cal + ' يوم</b></div>' +
+          '<div class="row"><span>أيام العمل (بدون الجمعة والسبت)</span><b>' + wd + ' يوم</b></div>' +
+          '<div class="row"><span>المدة المتفق عليها</span><b>' + allow + ' يوم</b></div>' +
+          '<div class="row"><span>أيام التأخير</span><b>' + delay + ' يوم</b></div>' +
+          '<div class="row"><span>الحالة</span><b>' + status + '</b></div>';
+      });
+    }
+
+    var fields = ['n-prj', 'n-com', 'n-con', 'n-num', 'n-dis', 'n-type'];
+    function build() {
+      var val = function (id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '') : '';
+      };
+      var parts = [val('n-prj'), val('n-com'), val('n-con'), val('n-dis'), val('n-type'), val('n-num')].filter(function (p) { return p; });
+      var name = parts.length ? parts.join('-') : '—';
+      var out = document.getElementById('n-out');
+      if (out) out.textContent = name;
+      return name;
+    }
+    fields.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', build);
+        el.addEventListener('change', build);
+      }
+    });
+    build();
+
+    var copy = document.getElementById('n-copy');
+    if (copy) {
+      copy.addEventListener('click', function () {
+        var name = build();
+        var msg = document.getElementById('n-msg');
+        if (name === '—') { if (msg) msg.textContent = 'اكتب بيانات الأول.'; return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(name).then(function () {
+            if (msg) msg.textContent = 'اتنسخ.';
+          }, function () {
+            if (msg) msg.textContent = 'انسخه بالضغط المطول على الاسم.';
+          });
+        } else if (msg) {
+          msg.textContent = 'انسخه بالضغط المطول على الاسم.';
+        }
+      });
+    }
+  }
+
+  function route() {
+    var r = (location.hash || '#home').replace('#', '');
+    if (['home', 'shortcuts', 'tools', 'channels', 'about'].indexOf(r) === -1) r = 'home';
+    if (r !== lastRoute) render(r);
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+
+})();
+
+</script>
+</body>
+</html>
